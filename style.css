@@ -1,0 +1,145 @@
+/* ===================================================================
+   Física-λ — overlay responsivo sobre a arte original (Caciano Soares)
+   =================================================================== */
+
+:root{
+  --accent: #6b3fa0;
+  --accent-alt: #b02020;
+  --focus: #ffd166;
+  --hover-bg: rgba(255,255,255,0.16);
+  --hover-bg-strong: rgba(255,255,255,0.28);
+}
+
+*{ box-sizing: border-box; }
+
+html{ scroll-behavior: smooth; }
+
+body{
+  margin: 0;
+  background: #e6e6e6;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+img, svg{ max-width: 100%; display: block; }
+
+/* Screen-reader-only utility (título real do site, sem duplicar visualmente) */
+.sr-only{
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link{
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: #111;
+  color: #fff;
+  padding: 10px 16px;
+  z-index: 1000;
+  border-radius: 0 0 6px 0;
+}
+.skip-link:focus{
+  left: 0;
+}
+
+/* ---------------------------------------------------------------
+   Bloco base: mantém a proporção exata da imagem original,
+   para que os botões em % fiquem sempre alinhados ao desenho,
+   em qualquer largura de tela.
+   --------------------------------------------------------------- */
+.hero-inner,
+.conteudo-inner{
+  position: relative;
+  width: 100%;
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% 100%;
+}
+
+.hero-inner{
+  aspect-ratio: 2846 / 1600;
+  background-image: url("assets/hero.jpg");
+}
+
+.conteudo-inner{
+  aspect-ratio: 2846 / 4025;
+  background-image: url("assets/conteudo.jpg");
+}
+
+.conteudo{
+  display: block;
+}
+
+/* ---------------------------------------------------------------
+   Hotspots: elementos clicáveis posicionados em cima do texto
+   já desenhado na imagem. Ficam com o texto "invisível" (a arte
+   original já mostra o rótulo) mas continuam presentes, legíveis
+   por leitores de tela e mecanismos de busca, e reagem ao toque,
+   clique e foco de teclado.
+   --------------------------------------------------------------- */
+.hotspot{
+  position: absolute;
+  display: block;
+  text-decoration: none;
+  border-radius: 999px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: rgba(0,0,0,0.1);
+  transition: background-color .18s ease, box-shadow .18s ease, transform .12s ease;
+}
+
+.hotspot span{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: transparent;
+  font-size: clamp(10px, 1.4vw, 22px);
+  line-height: 1;
+  padding-left: 4%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hotspot:hover,
+.hotspot:focus-visible{
+  background-color: var(--hover-bg);
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.55) inset;
+  transform: translateY(-1px) scale(1.01);
+}
+
+.hotspot:active{
+  background-color: var(--hover-bg-strong);
+  transform: translateY(0) scale(0.99);
+}
+
+.hotspot:focus-visible{
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Botões do menu principal (topo) */
+.menu-btn{ border-radius: 999px; }
+
+/* Cartões da seção de conteúdo */
+.card-btn{ border-radius: 999px; }
+.card-btn--accent:hover,
+.card-btn--accent:focus-visible{
+  box-shadow: 0 0 0 2px rgba(176,32,32,0.55) inset;
+}
+
+/* Ícone do Instagram */
+.instagram{ border-radius: 20%; }
+.instagram span{ justify-content: center; text-align: center; padding-left: 0; }
+
+/* ---------------------------------------------------------------
+   Pequenos ajustes finos de responsividade
+   --------------------------------------------------------------- */
+@media (max-width: 640px){
+  .hotspot span{ font-size: clamp(8px, 2.6vw, 14px); }
+}
